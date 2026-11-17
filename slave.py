@@ -24,12 +24,11 @@ def receive_jobs(slave_socket, slave_type, job_queue):
             while job:
                 job_parts = job.split("|")
 
-                if job_parts[0] == "JOB":
-                    job_id = job_parts[1]
-                    job_type = job_parts[2]
+                job_id = job_parts[0]
+                job_type = job_parts[1]
 
-                    job_queue.put((job_id, job_type))
-                    print(f"Received JOB with ID {job_id} and TYPE {job_type}")
+                job_queue.put((job_id, job_type))
+                print(f"Received JOB with ID {job_id} and TYPE {job_type}")
 
                 job = job_reader.readline().rstrip("\n")
 
