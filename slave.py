@@ -54,7 +54,7 @@ def process_jobs(job_queue, slave_type, slave_socket):
         print(f"JOB {next_job_id} complete.")
 
         slave_socket.sendall(
-            f"COMPLETE|{next_job_id}\n".encode()
+            f"{next_job_id}|COMPLETE\n".encode()
         )
 
 
