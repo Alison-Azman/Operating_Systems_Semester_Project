@@ -15,7 +15,7 @@ import time
 from queue import Queue
 import threading
 
-def receive_jobs(slave_socket, slave_type, job_queue):
+def receive_jobs(slave_socket, slave_type, job_queue, ):
     with slave_socket.makefile("r") as job_reader:
 
         try:
@@ -56,6 +56,7 @@ def process_jobs(job_queue, slave_type, slave_socket):
         slave_socket.sendall(
             f"{next_job_id}|COMPLETE\n".encode()
         )
+        print(f"Job {next_job_id} sent to master.")
 
 
 def main():
