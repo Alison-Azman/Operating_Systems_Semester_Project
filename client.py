@@ -14,14 +14,14 @@ import time
 
 #main method for thread that is receiving tasks from the user and sending them to the master
 def send_jobs(client_socket, state, lock,client_port):
-    job_id = 1
+    job_id_int = 1
     while state["stay"]:
         task = get_task()
-        job_id = f"{client_port}-{job_id}"
+        job_id = f"Port:{client_port}-{job_id_int}"
         send_task(task, job_id, client_socket)
         with lock:
             state["unfinished"] += 1
-        job_id += 1
+        job_id_int += 1
         again = submit_again()
         with lock:
             state["stay"] = again
