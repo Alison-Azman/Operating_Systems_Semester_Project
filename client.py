@@ -30,7 +30,7 @@ def send_jobs(client_socket, state, lock):
 
 #get a task from the user
 def get_task():
-    task = input("What task do you want the system to accomplish? (A/B)").upper()
+    task = input("What task do you want the system to accomplish? (A/B) ").upper()
     while task != "A" and task != "B":
         task = input("You must either choose task A or task B ").upper()
     return task
@@ -49,9 +49,9 @@ def send_task(task, job_id, client_socket):
 
 #user can add jobs until he wants to stop
 def submit_again():
-    stay = input('Do you want to add another job? (y/n')
+    stay = input('Do you want to add another job? (y/n) ')
     while stay.lower() != 'y' and stay.lower() != 'n':
-        stay = input("Please enter y or n")
+        stay = input("Please enter y or n: ")
     if stay.lower() == 'y':
         return True
     return False
@@ -94,7 +94,7 @@ def receive_completion(response_reader):
         print("Connection to master closed")
         return False
     server_response = server_response.split('|')
-    print(f"Task {server_response[1]} - job number {server_response[0]} complete!")
+    print(f"\n Task {server_response[1]} - job number {server_response[0]} complete!")
     return True
 
 

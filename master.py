@@ -79,8 +79,8 @@ def handle_slave(slave_socket, request_reader, slave_type):
 
     for line in request_reader:
         line = line.rstrip("\n").split("|")
-        if len(line) == 2 and line[0]=="COMPLETE":
-            job_id = line[1]
+        if len(line) == 2 and line[1]=="COMPLETE":
+            job_id = line[0]
             print(f"Slave {slave_type} has successfully completed job {job_id}")
             with lock:
                 if job_id not in jobs:
@@ -90,7 +90,7 @@ def handle_slave(slave_socket, request_reader, slave_type):
                 workload[chosen] -= time
                 del jobs[job_id]
             try:
-                message= f"COMPLETE|{job_id}\n"
+                message= f"{job_id}|COMPLETE\n"
                 client_socket.sendall(message.encode())
                 print(f"Notified client that the job {job_id} is now completed")
             except OSError as e:
