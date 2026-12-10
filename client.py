@@ -17,7 +17,7 @@ def send_jobs(client_socket, state, lock,client_port):
     job_id_int = 1
     while state["stay"]:
         task = get_task()
-        job_id = f"Port:{client_port}-{job_id_int}"
+        job_id = f"Port:{client_port}- Job:{job_id_int}"
         send_task(task, job_id, client_socket)
         with lock:
             state["unfinished"] += 1
