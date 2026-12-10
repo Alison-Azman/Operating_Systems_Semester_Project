@@ -94,7 +94,7 @@ def receive_completion(response_reader):
         print("Connection to master closed")
         return False
     server_response = server_response.split('|')
-    print(f"Task {server_response[1]} - job number {server_response[0]} complete!")
+    print(f"\n Task {server_response[1]} - job number {server_response[0]} complete!")
     return True
 
 
