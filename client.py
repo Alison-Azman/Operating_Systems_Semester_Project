@@ -13,10 +13,11 @@ import time
 
 
 #main method for thread that is receiving tasks from the user and sending them to the master
-def send_jobs(client_socket, state, lock):
+def send_jobs(client_socket, state, lock,client_port):
     job_id = 1
     while state["stay"]:
         task = get_task()
+        job_id = f"{client_port}-{job_id}"
         send_task(task, job_id, client_socket)
         with lock:
             state["unfinished"] += 1
@@ -43,6 +44,7 @@ def send_task(task, job_id, client_socket):
     send = f'{job_id}|{task}'
     client_socket.sendall((send + "\n").encode())
     print(f"Job {task} submitted successfully!")
+    print(f"Submitted job {job_id} (type {task}) to master")
 
 
 
@@ -119,6 +121,11 @@ def main():
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_socket:
             client_socket.connect((host_name, port_number))
             print("Connected successfully")
+
+            client_port = client_socket.getsockname()[1]
+
+            lock = threading.Lock()
+            send_thread = threading.Thread(target=send_jobs, args=[client_socket, state, lock, client_port])
 
             lock = threading.Lock()
             send_thread = threading.Thread(target=send_jobs, args=[client_socket, state, lock])
