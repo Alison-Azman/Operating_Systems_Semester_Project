@@ -126,9 +126,6 @@ def main():
 
             lock = threading.Lock()
             send_thread = threading.Thread(target=send_jobs, args=[client_socket, state, lock, client_port])
-
-            lock = threading.Lock()
-            send_thread = threading.Thread(target=send_jobs, args=[client_socket, state, lock])
             receive_thread = threading.Thread(target=receive_jobs, args=[client_socket, state, lock])
 
             send_thread.start()
