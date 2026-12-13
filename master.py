@@ -1,3 +1,9 @@
+# Alison Azman
+# Dr. Yitzchak Novick
+# MCOO 243 - Operating Systems - SEMESTER PROJECT
+# slave.py
+# Due Dec 13 2026
+
 import socket
 import threading
 import sys
