@@ -15,7 +15,7 @@ import time
 from queue import Queue
 import threading
 
-def receive_jobs(slave_socket, slave_type, job_queue, ):
+def receive_jobs(slave_socket, slave_type, job_queue):
     with slave_socket.makefile("r") as job_reader:
 
         try:
